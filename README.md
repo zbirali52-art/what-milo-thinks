@@ -1,35 +1,88 @@
-# 🧐 What Milo Thinks — Upload a chat. Milo tells you what's really going on.
+# what-milo-thinks
 
-> **100% Offline & Private Zero-LLM Chat Critic Engine**  
-> Runs entirely in your browser with zero AI servers ever touching or storing your messages.
+What Milo Thinks — Upload a chat. Milo tells you what's really going on. (100% Offline Zero-LLM Chat Critic Engine)
 
----
+![CI](https://github.com/zbirali52-art/what-milo-thinks/actions/workflows/ci.yml/badge.svg) ![License](https://img.shields.io/badge/License-MIT-yellow.svg) ![Stack](https://img.shields.io/badge/Stack-JavaScript-blue)
 
-## ✦ Live Website
+## Problem & Use Case
 
-🌐 **Live Application**: [https://zbirali52-art.github.io/what-milo-thinks/](https://zbirali52-art.github.io/what-milo-thinks/)
+What Milo Thinks — Upload a chat. Milo tells you what's really going on. (100% Offline Zero-LLM Chat Critic Engine) Built and maintained by `zbirali52-art` as a focused, production-oriented tool — see the architecture and original notes below for the exact workflow it serves.
 
----
+## Architecture & Features
 
-## 🎯 Key Features
+- `.env.example`
+- `.github`
+- `.gitignore`
+- `.nojekyll`
+- `LICENSE`
+- `README.md`
+- `index.html`
 
-1. **Deterministic Zero-LLM Analysis Engine**:
-   - Analyzes response latency asymmetry, hedging markers (*"should be"*, *"idk"*), DARVO deflection maneuvers (*"you're being a bit much"*), and cold one-word bombs (*"ok"*, *"k"*).
-2. **Instant Sample Relationships (12 Chat Dynamics)**:
-   - The Situationship, The Friend Group, Your Relationship, The Family Group, Your Ex, The Work Chat, Your Crush, Your Best Friend, The Talking Stage, Long-Distance, The New One, and Married.
-3. **Multi-Platform Support**:
-   - Supports exports from WhatsApp (`.txt`), Instagram / Messenger (`.json`), iMessage (`.csv` / text), LINE, and KakaoTalk.
-4. **Editorial Report Dossier**:
-   - Full multi-paragraph narrative verdict with clickable timestamped evidence chips.
-   - Cast character profiles, unspoken motives, and superlative awards (*Chief Hedge Architect*, *Coldest 2-Letter Drop*).
-   - "What They Wrote vs. What They Actually Meant" subtext decoder.
-5. **High-DPI Shareable Story Cards**:
-   - Generates high-resolution parchment story card PNGs directly via HTML5 Canvas for sharing to group chats.
+```mermaid
+flowchart LR
+    User[User / Operator]
+    envexample[.env.example]
+    github[.github]
+    gitignore[.gitignore]
+    nojekyll[.nojekyll]
+    LICENSE[LICENSE]
+    READMEmd[README.md]
+    indexhtml[index.html]
+    User --> envexample
+    envexample --> github
+    github --> gitignore
+    gitignore --> nojekyll
+    nojekyll --> LICENSE
+    LICENSE --> READMEmd
+    READMEmd --> indexhtml
+```
 
----
+## Tech Stack & Project Structure
 
-## 🛠️ Architecture
+- **Primary stack:** JavaScript
+- **License:** MIT
 
-- Built in clean vanilla HTML5, Tailwind CSS, and ES6+ JavaScript.
-- Zero server compute costs — $0.00 marginal cost per report.
-- 100% on-device execution.
+```
+.github/
+  workflows/
+    ci.yml
+src/
+  app/
+    api
+    globals.css
+    layout.tsx
+    page.tsx
+  lib/
+    chatParser.ts
+  types.ts
+.env.example
+.gitignore
+.nojekyll
+index.html
+LICENSE
+next.config.mjs
+package.json
+README.md
+tsconfig.json
+```
+
+## Quick Start
+
+```bash
+npm install
+cp .env.example .env   # fill in your values; never commit .env
+npm run dev
+npm run start
+npm run build
+node --test tests/   # run the test suite
+```
+
+## Configuration
+
+All configuration is via environment variables. Copy `.env.example` to `.env` and fill in values — real secrets are never committed.
+
+## Roadmap / Security Notes
+
+- Keep dependencies pinned and environment-variable driven; rotate any credential that was ever committed.
+- Run the test suite and CI on every change; keep entrypoints (`index.html`, `manifest.json`, deployment configs) intact.
+
