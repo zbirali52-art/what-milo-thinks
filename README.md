@@ -55,6 +55,8 @@ src/
   lib/
     chatParser.ts
   types.ts
+tests/
+  structure.test.mjs
 .env.example
 .gitignore
 .nojekyll
